@@ -1,20 +1,15 @@
 #!/bin/bash
 
-chemprop_dir=../../../chemprop  # location of chemprop directory, CHANGE ME
-
 results_dir=results_sampl
 results_dir2=results_sampl_production
-train_path=../data/logP/train.csv
-val_path=../data/logP/val.csv
-test_path=../data/logP/test.csv
+data_path=../data/logP/data.csv
 path=../data/logP/logP_without_overlap.csv
 
 #Hyperparameter optimization
 # chemprop hyperopt \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $val_path \
+--data-path $data_path \
+--splits-file $splits_path
 --num-iters 30 \
 --epochs 50 \
 --aggregation norm \
@@ -26,9 +21,8 @@ path=../data/logP/logP_without_overlap.csv
 #Training with optimized hyperparameters
 chemprop train \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $test_path \
+--data-path $data_path \
+--splits-file $splits_path
 --epochs 50 \
 --aggregation norm \
 --config-path $results_dir/config.json \
@@ -41,6 +35,7 @@ chemprop train \
 chemprop train \
 -t regression \
 --data-path $path \
+--splits-file $splits_path
 --separate-val-path $path \
 --separate-test-path $path \
 --epochs 40 \

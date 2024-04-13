@@ -1,18 +1,14 @@
 #!/bin/bash
 
-chemprop_dir=../../../chemprop  # location of chemprop directory, CHANGE ME
-
 results_dir=results_ir
-train_path=../data/ir/train.csv
-val_path=../data/ir/val.csv
-test_path=../data/ir/test.csv
+data_path=../data/ir/data.csv
 
 #Hyperparameter optimization
 # chemprop hyperopt \
 -t spectra \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $val_path \
+--data-path $data_path \
+--splits-file $splits_path
+--splits-file $splits_path
 --num-iters 100 \
 --epochs 200 \
 --aggregation norm \
@@ -24,9 +20,9 @@ test_path=../data/ir/test.csv
 #Training with optimized hyperparameters
 chemprop train \
 -t spectral \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $test_path \
+--data-path $data_path \
+--splits-file $splits_path
+--splits-file $splits_path
 --epochs 200 \
 --aggregation norm \
 --config-path $results_dir/config.json \

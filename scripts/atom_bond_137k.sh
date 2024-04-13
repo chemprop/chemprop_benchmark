@@ -1,11 +1,7 @@
 #!/bin/bash
 
-chemprop_dir=../../../chemprop  # location of chemprop directory, CHANGE ME
-
 results_dir=results_atom_bond_137k
-train_path=../data/atom_bond_137k/train.csv
-val_path=../data/atom_bond_137k/val.csv
-test_path=../data/atom_bond_137k/test.csv
+data_path=../data/atom_bond_137k/data.csv
 train_constraints_path=../data/atom_bond_137k/train_constraints.csv
 val_constraints_path=../data/atom_bond_137k/val_constraints.csv
 test_constraints_path=../data/atom_bond_137k/test_constraints.csv
@@ -13,9 +9,8 @@ test_constraints_path=../data/atom_bond_137k/test_constraints.csv
 #Hyperparameter optimization
 # chemprop hyperopt \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $val_path \
+--data-path $data_path \
+--splits-file $splits_path
 --constraints-path $train_constraints_path \
 --separate-val-constraints-path $val_constraints_path \
 --separate-test-constraints-path $val_constraints_path \
@@ -34,9 +29,8 @@ test_constraints_path=../data/atom_bond_137k/test_constraints.csv
 #Training with optimized hyperparameters
 chemprop train \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $test_path \
+--data-path $data_path \
+--splits-file $splits_path
 --constraints-path $train_constraints_path \
 --separate-val-constraints-path $val_constraints_path \
 --separate-test-constraints-path $test_constraints_path \

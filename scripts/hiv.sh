@@ -1,18 +1,13 @@
 #!/bin/bash
 
-chemprop_dir=../../../chemprop  # location of chemprop directory, CHANGE ME
-
 results_dir=results_hiv
-train_path=../data/hiv/train.csv
-val_path=../data/hiv/val.csv
-test_path=../data/hiv/test.csv
+data_path=../data/hiv/data.csv
 
 #Hyperparameter optimization
 # # chemprop hyperopt \
 # -t classification \
-# --data-path $train_path \
-# --separate-val-path $val_path \
-# --separate-test-path $val_path \
+# --data-path $data_path \
+# --splits-file $splits_path
 # --num-iters 30 \
 # --epochs 50 \
 # --aggregation norm \
@@ -24,9 +19,8 @@ test_path=../data/hiv/test.csv
 #Training with optimized hyperparameters
 chemprop train \
 -t classification \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $test_path \
+--data-path $data_path \
+--splits-file $splits_path
 --epochs 50 \
 --aggregation norm \
 --config-path $results_dir/config.json \

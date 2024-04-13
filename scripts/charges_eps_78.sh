@@ -1,24 +1,18 @@
 #!/bin/bash
 
-chemprop_dir=../../../chemprop  # location of chemprop directory, CHANGE ME
-
 results_dir=results_charges_eps_78
-train_path=../data/charges_eps_78/train.csv
-val_path=../data/charges_eps_78/val.csv
-test_path=../data/charges_eps_78/test.csv
+data_path=../data/charges_eps_78/data.csv
 train_constraints_path=../data/charges_eps_78/train_constraints.csv
 val_constraints_path=../data/charges_eps_78/val_constraints.csv
 test_constraints_path=../data/charges_eps_78/test_constraints.csv
 
-external_test_path=../data/charges_eps_78/external_test_set.csv
 external_test_constraints_path=../data/charges_eps_78/external_test_set_constraints.csv
 
 #Hyperparameter optimization
 # chemprop hyperopt \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $val_path \
+--data-path $data_path \
+--splits-file $splits_path
 --constraints-path $train_constraints_path \
 --separate-val-constraints-path $val_constraints_path \
 --separate-test-constraints-path $val_constraints_path \
@@ -37,9 +31,8 @@ external_test_constraints_path=../data/charges_eps_78/external_test_set_constrai
 #Training with optimized hyperparameters
 chemprop train \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $test_path \
+--data-path $data_path \
+--splits-file $splits_path
 --constraints-path $train_constraints_path \
 --separate-val-constraints-path $val_constraints_path \
 --separate-test-constraints-path $test_constraints_path \
@@ -57,7 +50,6 @@ chemprop train \
 
 #Predict on external test set
 chemprop predict \
---test-path $external_test_path \
 --constraints-path $external_test_constraints_path \
 --preds-path $results_dir/preds_external_test.csv \
 --checkpoint-dir $results_dir

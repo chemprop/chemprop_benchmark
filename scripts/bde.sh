@@ -1,18 +1,13 @@
 #!/bin/bash
 
-chemprop_dir=../../../chemprop  # location of chemprop directory, CHANGE ME
-
 results_dir=results_bde
-train_path=../data/bde/train.csv
-val_path=../data/bde/val.csv
-test_path=../data/bde/test.csv
+data_path=../data/bde/data.csv
 
 #Hyperparameter optimization
 # chemprop hyperopt \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $val_path \
+--data-path $data_path \
+--splits-file $splits_path
 --num-iters 30 \
 --epochs 50 \
 --aggregation norm \
@@ -28,9 +23,8 @@ test_path=../data/bde/test.csv
 #Training with optimized hyperparameters
 chemprop train \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $test_path \
+--data-path $data_path \
+--splits-file $splits_path
 --epochs 50 \
 --aggregation norm \
 --config-path $results_dir/config.json \

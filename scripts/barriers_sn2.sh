@@ -1,18 +1,13 @@
 #!/bin/bash
 
-chemprop_dir=../../../chemprop  # location of chemprop directory, CHANGE ME
-
 results_dir=results_barriers_sn2
-train_path=../data/barriers_sn2/train.csv
-val_path=../data/barriers_sn2/val.csv
-test_path=../data/barriers_sn2/test.csv
+data_path=../data/barriers_sn2/data.csv
 
 #Hyperparameter optimization
 # chemprop hyperopt \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $val_path \
+--data-path $data_path \
+--splits-file $splits_path
 --num-iters 100 \
 --epochs 200 \
 --aggregation norm \
@@ -26,9 +21,8 @@ test_path=../data/barriers_sn2/test.csv
 #Training with optimized hyperparameters
 chemprop train \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $test_path \
+--data-path $data_path \
+--splits-file $splits_path
 --epochs 200 \
 --aggregation norm \
 --reaction-columns AAM \

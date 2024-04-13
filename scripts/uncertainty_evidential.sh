@@ -1,18 +1,13 @@
 #!/bin/bash
 
-chemprop_dir=../../../chemprop  # location of chemprop directory, CHANGE ME
-
 results_dir=results_uncertainty_evidential
-train_path=../data/uncertainty/train.csv
-val_path=../data/uncertainty/val.csv
-test_path=../data/uncertainty/test.csv
+data_path=../data/uncertainty/data.csv
 
 #Hyperparameter optimization
 # chemprop hyperopt \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $val_path \
+--data-path $data_path \
+--splits-file $splits_path
 --num-iters 30 \
 --epochs 50 \
 --aggregation norm \
@@ -25,9 +20,8 @@ test_path=../data/uncertainty/test.csv
 #Training with optimized hyperparameters
 chemprop train \
 -t regression \
---data-path $train_path \
---separate-val-path $val_path \
---separate-test-path $test_path \
+--data-path $data_path \
+--splits-file $splits_path
 --epochs 50 \
 --aggregation norm \
 --config-path $results_dir/config.json \
@@ -36,12 +30,10 @@ chemprop train \
 
 #Predict, analyze uncertainty
 chemprop predict \
---test-path $test_path \
 --preds-path $results_dir/test_preds_unc_evidential.csv \
 --checkpoint-dir $results_dir \
 --uncertainty-method evidential_total \
 --calibration-method zscaling \
---calibration-path $val_path \
 --regression-calibrator-metric stdev \
 --calibration-interval-percentile 95 \
 --evaluation-methods nll spearman ence miscalibration_area \
