@@ -2,6 +2,7 @@
 
 results_dir=results_uncertainty_evidential
 data_path=../data/uncertainty/data.csv
+splits_path=../data/uncertainty/splits.json
 
 #Hyperparameter optimization
 # chemprop hyperopt \

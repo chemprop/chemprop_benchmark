@@ -2,6 +2,7 @@
 
 results_dir=results_barriers_cycloadd
 data_path=../data/barriers_cycloadd/data.csv
+splits_path=../data/barriers_cycloadd/splits.json
 
 #Hyperparameter optimization
 # chemprop hyperopt \

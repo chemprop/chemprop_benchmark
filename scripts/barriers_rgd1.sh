@@ -2,6 +2,7 @@
 
 results_dir=results_barriers_rgd1
 data_path=../data/barriers_rgd1/data.csv
+splits_path=../data/barriers_rgd1/splits.json
 
 #Hyperparameter optimization
 # chemprop hyperopt \
