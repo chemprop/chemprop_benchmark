@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH -J pcqm4mv2
 #SBATCH -o pcqm4mv2-%j.out
-#SBATCH -t 5-00:00:00
+#SBATCH -t 4-00:00:00
 #SBATCH -n 20
 #SBATCH -N 1
 #SBATCH --mem=100gb
@@ -35,8 +35,8 @@ chemprop train \
 --splits-file $splits_path \
 --epochs 50 \
 --aggregation norm \
-#--config-path $results_dir/config.json \
 --save-dir $results_dir \
 --ensemble-size 5 \
 --save-preds \
---metrics mae r2 
+--metrics mae r2 \
+#--config-path $results_dir/config.json \
