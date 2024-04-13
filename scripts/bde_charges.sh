@@ -8,23 +8,23 @@ test_constraints_path=../data/bde_charges/test_constraints.csv
 
 #Hyperparameter optimization
 # chemprop hyperopt \
--t regression \
---data-path $data_path \
---splits-file $splits_path
---constraints-path $train_constraints_path \
---separate-val-constraints-path $val_constraints_path \
---separate-test-constraints-path $val_constraints_path \
---num-iters 30 \
---epochs 50 \
---aggregation norm \
---search-parameter-keywords depth ffn_num_layers  hidden_size ffn_hidden_size dropout \
---config-save-path $results_dir/config.json \
---hyperopt-checkpoint-dir $results_dir \
---log-dir $results_dir \
---adding-h \
---is-atom-bond--targets \
---no-shared-atom-bond-ffn \
---no-adding-bond--types
+# -t regression \
+# --data-path $data_path \
+# --splits-file $splits_path
+# --constraints-path $train_constraints_path \
+# --separate-val-constraints-path $val_constraints_path \
+# --separate-test-constraints-path $val_constraints_path \
+# --num-iters 30 \
+# --epochs 50 \
+# --aggregation norm \
+# --search-parameter-keywords depth ffn_num_layers  hidden_size ffn_hidden_size dropout \
+# --config-save-path $results_dir/config.json \
+# --hyperopt-checkpoint-dir $results_dir \
+# --log-dir $results_dir \
+# --adding-h \
+# --is-atom-bond--targets \
+# --no-shared-atom-bond-ffn \
+# --no-adding-bond--types
 
 #Training with optimized hyperparameters
 chemprop train \
@@ -36,7 +36,7 @@ chemprop train \
 --separate-test-constraints-path $test_constraints_path \
 --epochs 50 \
 --aggregation norm \
---config-path $results_dir/config.json \
+# --config-path $results_dir/config.json \
 --save-dir $results_dir \
 --adding-h \
 --is-atom-bond--targets \

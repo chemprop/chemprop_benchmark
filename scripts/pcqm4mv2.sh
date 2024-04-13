@@ -19,7 +19,7 @@ splits_path=../data/pcqm4mv2/splits.json
 # chemprop hyperopt \
 #-t regression \
 #--data-path $data_path \
---splits-file $splits_path
+# --splits-file $splits_path
 #--num-iters 30 \
 #--epochs 50 \
 #--aggregation norm \
