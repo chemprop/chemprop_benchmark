@@ -21,7 +21,7 @@ splits_path=../data/hiv/splits.json
 chemprop train \
 -t classification \
 --data-path $data_path \
---splits-file $splits_path
+--splits-file $splits_path \
 --epochs 50 \
 --aggregation norm \
 # --config-path $results_dir/config.json \

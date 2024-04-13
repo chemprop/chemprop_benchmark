@@ -31,7 +31,7 @@ test_constraints_path=../data/bde_charges/test_constraints.csv
 chemprop train \
 -t regression \
 --data-path $data_path \
---splits-file $splits_path
+--splits-file $splits_path \
 --constraints-path $train_constraints_path \
 --separate-val-constraints-path $val_constraints_path \
 --separate-test-constraints-path $test_constraints_path \

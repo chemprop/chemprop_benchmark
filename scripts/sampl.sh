@@ -23,7 +23,7 @@ path=../data/logP/logP_without_overlap.csv
 chemprop train \
 -t regression \
 --data-path $data_path \
---splits-file $splits_path
+--splits-file $splits_path \
 --epochs 50 \
 --aggregation norm \
 # --config-path $results_dir/config.json \

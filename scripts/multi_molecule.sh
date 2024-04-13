@@ -34,7 +34,7 @@ chemprop train \
 -t regression \
 -s smiles solvent \
 --data-path $data_path \
---splits-file $splits_path
+--splits-file $splits_path \
 --epochs 50 \
 --aggregation norm \
 #--config-path $results_dir/config.json \

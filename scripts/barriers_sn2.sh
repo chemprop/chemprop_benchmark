@@ -23,7 +23,7 @@ splits_path=../data/barriers_sn2/splits.json
 chemprop train \
 -t regression \
 --data-path $data_path \
---splits-file $splits_path
+--splits-file $splits_path \
 --epochs 200 \
 --aggregation norm \
 --reaction-columns AAM \

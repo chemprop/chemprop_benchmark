@@ -22,8 +22,7 @@ splits_path=../data/ir/splits.json
 chemprop train \
 -t spectral \
 --data-path $data_path \
---splits-file $splits_path
---splits-file $splits_path
+--splits-file $splits_path \
 --epochs 200 \
 --aggregation norm \
 # --config-path $results_dir/config.json \

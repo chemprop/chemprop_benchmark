@@ -23,7 +23,7 @@ splits_path=../data/barriers_rgd1/splits.json
 chemprop train \
 -t regression \
 --data-path $data_path \
---splits-file $splits_path
+--splits-file $splits_path \
 --epochs 50 \
 --aggregation norm \
 --reaction-columns smiles \
