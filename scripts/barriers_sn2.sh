@@ -28,11 +28,10 @@ chemprop train \
 --aggregation norm \
 --reaction-columns AAM \
 --keep-h \
-# --config-path $results_dir/config.json \
 --save-dir $results_dir \
 --ensemble-size 5 \
 --save-preds \
---metrics mae
+--metrics mae \
+# --config-path $results_dir/config.json \
 # --reaction \
 # --explicit-h \
-

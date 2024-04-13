@@ -26,11 +26,11 @@ chemprop train \
 --splits-file $splits_path \
 --epochs 50 \
 --aggregation norm \
-# --config-path $results_dir/config.json \
 --save-dir $results_dir \
 --ensemble-size 5 \
 --save-preds \
---metrics mae
+--metrics mae \
+# --config-path $results_dir/config.json
 
 #Train production model
 chemprop train \
@@ -41,9 +41,9 @@ chemprop train \
 --separate-test-path $path \
 --epochs 40 \
 --aggregation norm \
-# --config-path $results_dir/config.json \
 --save-dir $results_dir2 \
---ensemble-size 5 
+--ensemble-size 5 \
+# --config-path $results_dir/config.json
 
 #Predict on Sample 6
 chemprop predict \

@@ -39,7 +39,6 @@ chemprop train \
 --separate-test-constraints-path $test_constraints_path \
 --epochs 50 \
 --aggregation norm \
-# --config-path $results_dir/config.json \
 --save-dir $results_dir \
 --adding-h \
 --is-atom-bond--targets \
@@ -47,7 +46,8 @@ chemprop train \
 --no-adding-bond--types \
 --ensemble-size 5 \
 --save-preds \
---metrics mae
+--metrics mae \
+# --config-path $results_dir/config.json
 
 #Predict on external test set
 chemprop predict \

@@ -24,9 +24,9 @@ chemprop train \
 --splits-file $splits_path \
 --epochs 50 \
 --aggregation norm \
-# --config-path $results_dir/config.json \
 --save-dir $results_dir \
 --ensemble-size 5 \
 --save-preds \
 --metrics mae \
---show-individual-scores
+--show-individual-scores \
+# --config-path $results_dir/config.json

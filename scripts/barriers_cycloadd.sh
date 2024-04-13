@@ -28,12 +28,11 @@ chemprop train \
 --splits-file $splits_path \
 --epochs 200 \
 --aggregation norm \
-# --config-path $results_dir/config.json \
 --save-dir $results_dir \
 --explicit-h \
 --ensemble-size 5 \
 --save-preds \
 --metrics mae \
 --reaction-columns rxn_smiles \
---target-columns G_act
-
+--target-columns G_act \
+# --config-path $results_dir/config.json
