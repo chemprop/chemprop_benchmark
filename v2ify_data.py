@@ -58,7 +58,7 @@ for data_path in data_paths:
             {
                 "test": "0-" + str(test_end),
                 "train": str(test_end + 1) + "-" + str(train_end),
-                "var": str(train_end + 1) + "-" + str(val_end),
+                "val": str(train_end + 1) + "-" + str(val_end),
             }
         ]
         json.dump(splits, _splits, indent=4)
