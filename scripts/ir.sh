@@ -27,5 +27,5 @@ chemprop train \
 --aggregation norm \
 --save-dir $results_dir \
 --ensemble-size 5 \
---save-preds \
+# --save-preds \
 # --config-path $results_dir/config.json

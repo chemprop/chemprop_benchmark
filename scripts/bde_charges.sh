@@ -43,7 +43,7 @@ chemprop train \
 --no-shared-atom-bond-ffn \
 --no-adding-bond--types \
 --ensemble-size 5 \
---save-preds \
+# --save-preds \
 --metrics mae \
 --show-individual-scores \
 # --config-path $results_dir/config.json

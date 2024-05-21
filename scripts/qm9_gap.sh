@@ -27,7 +27,7 @@ chemprop train \
 --aggregation norm \
 --save-dir $results_dir \
 --ensemble-size 5 \
---save-preds \
+# --save-preds \
 --metrics mae \
 --show-individual-scores \
 --target-columns gap \
