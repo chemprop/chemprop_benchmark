@@ -16,17 +16,17 @@ data_path=../data/pcqm4mv2/data.csv
 splits_path=../data/pcqm4mv2/splits.json
 
 #Hyperparameter optimization
-# chemprop hyperopt \
-#-t regression \
-#--data-path $data_path \
-# --splits-file $splits_path
-#--num-iters 30 \
-#--epochs 50 \
-#--aggregation norm \
-#--search-parameter-keywords depth ffn_num_layers  hidden_size ffn_hidden_size dropout \
-#--config-save-path $results_dir/config.json \
-#--hyperopt-checkpoint-dir $results_dir \
-#--log-dir $results_dir 
+ chemprop hyperopt \
+-t regression \
+--data-path $data_path \
+ --splits-file $splits_path
+--num-iters 30 \
+--epochs 50 \
+--aggregation norm \
+--search-parameter-keywords depth ffn_num_layers  hidden_size ffn_hidden_size dropout \
+--config-save-path $results_dir/config.json \
+--hyperopt-checkpoint-dir $results_dir \
+--log-dir $results_dir 
 
 #Training with optimized hyperparameters
 chemprop train \
@@ -37,6 +37,6 @@ chemprop train \
 --aggregation norm \
 --save-dir $results_dir \
 --ensemble-size 5 \
-# --save-preds \
 --metrics mae r2 \
+# --save-preds \
 #--config-path $results_dir/config.json

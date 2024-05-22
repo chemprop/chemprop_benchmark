@@ -27,6 +27,7 @@ chemprop train \
 --epochs 200 \
 --aggregation norm \
 --save-dir $results_dir \
+--reaction-columns \
 --keep-h \
 --ensemble-size 5 \
 --metrics mae \
