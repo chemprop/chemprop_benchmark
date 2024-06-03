@@ -13,7 +13,7 @@ chemprop hpopt \
 --data-path $train_path \
 --separate-val-path $val_path \
 --separate-test-path $val_path \
---num-iters 30 \
+--raytune-num-samples 30 \
 --epochs 50 \
 --aggregation norm \
 --search-parameter-keywords depth ffn_num_layers  hidden_size ffn_hidden_size dropout \

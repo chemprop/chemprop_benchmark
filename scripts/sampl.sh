@@ -11,7 +11,7 @@ chemprop hpopt \
 -t regression \
 --data-path $data_path \
 --splits-file $splits_path
---num-iters 30 \
+--raytune-num-samples 30 \
 --epochs 50 \
 --aggregation norm \
 --search-parameter-keywords depth ffn_num_layers  hidden_size ffn_hidden_size dropout \
