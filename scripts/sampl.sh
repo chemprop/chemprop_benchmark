@@ -7,7 +7,7 @@ splits_path=../data/logP/splits.json
 path=../data/logP/logP_without_overlap.csv
 
 #Hyperparameter optimization
-chemprop hyperopt \
+chemprop hpopt \
 -t regression \
 --data-path $data_path \
 --splits-file $splits_path
@@ -16,7 +16,7 @@ chemprop hyperopt \
 --aggregation norm \
 --search-parameter-keywords depth ffn_num_layers  hidden_size ffn_hidden_size dropout \
 --config-save-path $results_dir/config.json \
---hyperopt-checkpoint-dir $results_dir \
+--hpopt-checkpoint-dir $results_dir \
 --log-dir $results_dir 
 
 #Training with optimized hyperparameters

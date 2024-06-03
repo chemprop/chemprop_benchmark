@@ -8,7 +8,7 @@ val_path=../data/hiv/val.csv
 test_path=../data/hiv/test.csv
 
 #Hyperparameter optimization
-chemprop hyperopt \
+chemprop hpopt \
 -t classification \
 --data-path $train_path \
 --separate-val-path $val_path \
@@ -18,7 +18,7 @@ chemprop hyperopt \
 --aggregation norm \
 --search-parameter-keywords depth ffn_num_layers  hidden_size ffn_hidden_size dropout \
 --config-save-path $results_dir/config.json \
---hyperopt-checkpoint-dir $results_dir \
+--hpopt-checkpoint-dir $results_dir \
 --log-dir $results_dir 
 
 #Training with optimized hyperparameters
