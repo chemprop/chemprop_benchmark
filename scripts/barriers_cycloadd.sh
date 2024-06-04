@@ -34,5 +34,4 @@ chemprop train \
 --metrics mae \
 --reaction-columns rxn_smiles \
 --target-columns G_act \
-
 --config-path $results_dir/config.json
