@@ -29,8 +29,7 @@ chemprop train \
 --save-dir $results_dir \
 --ensemble-size 5 \
 --metrics mae \
-# --save-preds \
-# --config-path $results_dir/config.json
+--config-path $results_dir/config.json
 
 #Train production model
 chemprop train \
@@ -43,7 +42,7 @@ chemprop train \
 --aggregation norm \
 --save-dir $results_dir2 \
 --ensemble-size 5 \
-# --config-path $results_dir/config.json
+--config-path $results_dir/config.json
 
 #Predict on Sample 6
 chemprop predict \

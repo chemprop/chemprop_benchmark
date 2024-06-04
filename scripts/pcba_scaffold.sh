@@ -27,5 +27,4 @@ chemprop train \
 --save-dir $results_dir \
 --ensemble-size 5 \
 --metrics prc \
-# --config-path $results_dir/config.json
-# --save-preds \
+--config-path $results_dir/config.json

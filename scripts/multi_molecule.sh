@@ -40,5 +40,4 @@ chemprop train \
 --save-dir $results_dir \
 --ensemble-size 5 \
 --metrics mae r2 \
-# --save-preds \
 #--config-path $results_dir/config.json

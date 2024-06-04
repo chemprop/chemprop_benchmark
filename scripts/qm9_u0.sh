@@ -30,5 +30,4 @@ chemprop train \
 --metrics mae \
 --show-individual-scores \
 --target-columns u0_atom \
-# --save-preds \
-# --config-path $results_dir/config.json
+--config-path $results_dir/config.json

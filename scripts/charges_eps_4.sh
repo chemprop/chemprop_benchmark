@@ -45,9 +45,8 @@ chemprop train \
 --no-shared-atom-bond-ffn \
 --no-adding-bond--types \
 --ensemble-size 5 \
-# --save-preds \
 --metrics mae \
-# --config-path $results_dir/config.json
+--config-path $results_dir/config.json
 
 #Predict on external test set
 chemprop predict \

@@ -27,7 +27,7 @@ chemprop train \
 --aggregation norm \
 --save-dir $results_dir \
 --loss-function evidential \
-# --config-path $results_dir/config.json
+--config-path $results_dir/config.json
 
 #Predict, analyze uncertainty
 chemprop predict \

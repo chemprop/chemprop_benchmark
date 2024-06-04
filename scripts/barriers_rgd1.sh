@@ -31,7 +31,6 @@ chemprop train \
 --save-dir $results_dir \
 --ensemble-size 5 \
 --metrics mae \
-# --save-preds \
-# --config-path $results_dir/config.json \
+--config-path $results_dir/config.json \
 # --reaction \
 # --keep-h \

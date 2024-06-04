@@ -35,5 +35,4 @@ chemprop train \
 --reaction-columns rxn_smiles \
 --target-columns G_act \
 
-# # --save-preds \
-# --config-path $results_dir/config.json
+--config-path $results_dir/config.json

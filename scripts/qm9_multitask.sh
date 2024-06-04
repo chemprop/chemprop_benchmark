@@ -28,5 +28,4 @@ chemprop train \
 --ensemble-size 5 \
 --metrics mae \
 --show-individual-scores \
-# --save-preds \
-# --config-path $results_dir/config.json
+--config-path $results_dir/config.json
